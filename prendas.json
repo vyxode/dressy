@@ -8,10 +8,11 @@
   { "id": "sudadera-gris", "nombre": "Sudadera con capucha gris", "tipo": "sudadera", "color": "#9a9c9e", "tono": "medio" },
   { "id": "sudadera-cremallera-gris", "nombre": "Sudadera cremallera lavada", "tipo": "sudadera", "color": "#7d7f80", "tono": "medio", "nota": "Gris" },
   { "id": "sudadera-azul-print", "nombre": "Sudadera azul con estampado", "tipo": "sudadera", "color": "#3b6fb6", "tono": "medio", "llamativa": true },
+  { "id": "jersey-punto-gris", "nombre": "Jersey de punto gris con botones", "tipo": "sudadera", "color": "#8f9294", "tono": "medio", "nota": "XL" },
 
   { "id": "camiseta-blanca", "nombre": "Camiseta boxy blanca", "tipo": "camiseta", "color": "#f4f4f2", "tono": "claro" },
   { "id": "camiseta-negra-print", "nombre": "Camiseta boxy negra", "tipo": "camiseta", "color": "#1e1e1e", "tono": "oscuro", "nota": "Con estampado" },
-  { "id": "camiseta-ml-gris", "nombre": "Camiseta manga larga gris", "tipo": "camiseta", "color": "#a3a5a6", "tono": "medio" },
+  { "id": "camiseta-ml-azul", "nombre": "Camiseta manga larga azul", "tipo": "camiseta", "color": "#3b62b0", "tono": "medio" },
 
   { "id": "jeans-baggy-azul-oscuro", "nombre": "Jeans baggy azul oscuro", "tipo": "pantalon", "color": "#2c3e66", "tono": "medio", "nota": "40 Tall" },
   { "id": "jeans-super-baggy-gris", "nombre": "Jeans super baggy gris", "tipo": "pantalon", "color": "#8c8f93", "tono": "medio", "nota": "40 Tall" },
