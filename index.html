@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cbcdc8">
+  <title>dressy</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <span class="marca">dressy</span>
+    <fieldset class="clima">
+      <legend class="oculto">¿Qué tiempo hace?</legend>
+      <label><input type="radio" name="clima" value="calor"><span>Calor</span></label>
+      <label><input type="radio" name="clima" value="templado"><span>Templado</span></label>
+      <label><input type="radio" name="clima" value="frio"><span>Frío</span></label>
+    </fieldset>
+  </header>
+
+  <main>
+    <section class="hoy" aria-labelledby="fecha">
+      <h1 id="fecha"></h1>
+      <div class="figura" aria-hidden="true">
+        <div class="torso"><div class="arriba"></div></div>
+        <div class="piernas"><span></span><span></span></div>
+        <div class="pies"><span></span><span></span></div>
+      </div>
+      <div class="detalle">
+        <dl id="piezas" class="piezas"></dl>
+        <p id="vacio" class="vacio" hidden></p>
+        <button id="otro" class="principal" type="button">Otro outfit</button>
+      </div>
+    </section>
+
+    <section class="armario" aria-labelledby="titulo-armario">
+      <h2 id="titulo-armario">Armario <span id="total"></span></h2>
+      <div id="grupos" class="grupos"></div>
+
+      <form id="nueva" class="nueva">
+        <h3>Añadir prenda</h3>
+        <label class="ancho">Nombre<input name="nombre" required maxlength="60" placeholder="Sudadera verde con capucha"></label>
+        <label>Tipo
+          <select name="tipo">
+            <option value="camiseta">Camiseta</option>
+            <option value="sudadera">Sudadera</option>
+            <option value="chaqueta">Chaqueta</option>
+            <option value="pantalon">Pantalón</option>
+            <option value="zapatillas">Zapatillas</option>
+          </select>
+        </label>
+        <label>Color<input name="color" type="color" value="#7d7f80"></label>
+        <label>Tono
+          <select name="tono">
+            <option value="claro">Claro</option>
+            <option value="medio" selected>Medio</option>
+            <option value="oscuro">Oscuro</option>
+          </select>
+        </label>
+        <label id="campo-abrigo" hidden>Abrigo
+          <select name="abrigo">
+            <option value="1">Ligera</option>
+            <option value="2" selected>Media</option>
+            <option value="3">De invierno</option>
+          </select>
+        </label>
+        <label class="ancho">Nota<input name="nota" maxlength="40" placeholder="Talla, marca…"></label>
+        <label class="casilla ancho"><input name="llamativa" type="checkbox"> Es llamativa (estampado grande o color fuerte)</label>
+        <button class="principal" type="submit">Añadir prenda</button>
+      </form>
+
+      <p id="aviso" class="aviso" role="status"></p>
+      <button id="exportar" class="secundario" type="button">Descargar prendas.json</button>
+    </section>
+  </main>
+</body>
+</html>

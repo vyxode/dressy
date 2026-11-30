@@ -1,0 +1,80 @@
+:root {
+  --hormigon: #cbcdc8;
+  --etiqueta: #eef0ec;
+  --tinta: #000;
+  --gris: #464943;
+  --cobalto: #1e40d8;
+  --borde: rgb(0 0 0 / 0.14);
+  color: var(--tinta);
+  background: var(--hormigon);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100dvh; padding: clamp(16px, 4vw, 40px); }
+.cabecera, main { max-width: 960px; margin-inline: auto; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Cabecera */
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: clamp(1.5rem, 5vw, 3rem); }
+.marca { font-weight: 800; font-stretch: 125%; font-size: 1.15rem; letter-spacing: -0.01em; }
+
+.clima { display: inline-flex; border: 0; padding: 4px; background: var(--etiqueta); border-radius: 999px; }
+.clima input { position: absolute; opacity: 0; }
+.clima span { display: block; padding: 0.45rem 0.95rem; border-radius: 999px; cursor: pointer; font-weight: 600; }
+.clima input:checked + span { background: var(--tinta); color: #fff; }
+.clima input:focus-visible + span { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+
+/* Outfit del día */
+.hoy { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 5vw, 3.5rem); align-items: start; }
+h1 { grid-column: 1 / -1; font-stretch: 125%; font-weight: 800; font-size: clamp(2.1rem, 8vw, 4.5rem); line-height: 0.95; letter-spacing: -0.025em; }
+
+/* La figura: cada bloque toma el color de su prenda; la chaqueta "envuelve" la parte de arriba. */
+.figura { width: clamp(112px, 28vw, 176px); display: grid; gap: 6px; }
+.torso, .arriba, .figura span { transition: background-color 0.35s ease; box-shadow: inset 0 0 0 1px var(--borde); }
+.torso { background: var(--chaqueta); padding: 11px; border-radius: 30px 30px 6px 6px; height: clamp(128px, 32vw, 190px); }
+.arriba { background: var(--arriba); height: 100%; border-radius: 20px 20px 3px 3px; }
+.piernas, .pies { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.piernas span { background: var(--pantalon); height: clamp(190px, 48vw, 290px); border-radius: 3px 3px 8px 8px; }
+.pies { margin-inline: -6px; gap: 18px; }
+.pies span { background: var(--zapatillas); height: 22px; border-radius: 14px 14px 5px 5px; }
+
+.detalle { display: grid; gap: 1.5rem; align-content: start; padding-top: 0.5rem; }
+.piezas { display: grid; gap: 1.1rem; }
+.pieza dt { font-size: 0.85rem; color: var(--gris); }
+.pieza dd { font-weight: 650; font-size: clamp(1.05rem, 3.2vw, 1.35rem); line-height: 1.2; }
+.pieza small, .grupo small { font-weight: 400; font-size: 0.85rem; color: var(--gris); }
+.pieza small, .grupo small { display: block; }
+.vacio { max-width: 34ch; }
+
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+.principal { justify-self: start; background: var(--cobalto); color: #fff; border: 0; border-radius: 999px; padding: 0.75rem 1.35rem; font-weight: 700; }
+.secundario { background: none; border: 1px solid var(--tinta); border-radius: 999px; padding: 0.6rem 1.1rem; font-weight: 600; }
+
+/* Armario */
+.armario { margin-top: clamp(2.5rem, 8vw, 5rem); background: var(--etiqueta); border-radius: 24px; padding: clamp(1.1rem, 4vw, 2rem); display: grid; gap: 1.75rem; }
+h2 { font-stretch: 125%; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.015em; }
+h2 span { font-stretch: 100%; font-weight: 400; font-size: 1rem; color: var(--gris); }
+h3 { font-size: 1rem; font-weight: 700; }
+.grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2.5rem; }
+.grupo ul { list-style: none; padding: 0; margin-top: 0.4rem; }
+.grupo li { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0; border-top: 1px solid var(--borde); }
+.grupo .nombre { flex: 1; }
+.muestra { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--c); box-shadow: inset 0 0 0 1px var(--borde); }
+.quitar { background: none; border: 0; color: var(--gris); text-decoration: underline; padding: 0.25rem; }
+
+.nueva { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem 1rem; padding-top: 1.5rem; border-top: 1px solid var(--borde); }
+.nueva h3, .nueva .ancho, .nueva button { grid-column: 1 / -1; }
+.nueva label { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.nueva input:not([type="checkbox"]), .nueva select { font: inherit; font-weight: 400; padding: 0.55rem 0.7rem; border: 1px solid rgb(0 0 0 / 0.3); border-radius: 10px; background: #fff; width: 100%; }
+.nueva input[type="color"] { height: 2.6rem; padding: 0.2rem; }
+.nueva .casilla { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
+.aviso:empty { display: none; }
+#exportar { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .torso, .arriba, .figura span { transition: none; }
+}
