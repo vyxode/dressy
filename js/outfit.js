@@ -8,6 +8,15 @@ export const CAPAS = {
   frio: [{ arriba: 'sudadera', abrigo: [2, 3] }],
 };
 
+/** Formas 3D de cada tipo (la primera es la de por defecto), con su nombre visible. */
+export const FORMAS = {
+  chaqueta: { cazadora: 'Cazadora', plumifero: 'Plumífero', bomber: 'Bomber', cortavientos: 'Cortavientos con capucha' },
+  sudadera: { capucha: 'Con capucha', cremallera: 'Con cremallera y capucha', redondo: 'Cuello redondo o jersey' },
+  camiseta: { corta: 'Manga corta', larga: 'Manga larga' },
+  pantalon: { baggy: 'Baggy', superbaggy: 'Super baggy', cargo: 'Cargo', jogger: 'Jogger o balloon' },
+  zapatillas: { baja: 'Baja', chunky: 'Chunky' },
+};
+
 // Zapatillas claras no van con pantalón oscuro ni al revés; "medio" combina con todo.
 const CHOCA = { claro: 'oscuro', oscuro: 'claro' };
 

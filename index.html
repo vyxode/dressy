@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    } }
+  </script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -26,10 +32,14 @@
   <main>
     <section class="hoy" aria-labelledby="fecha">
       <h1 id="fecha"></h1>
-      <div class="figura" aria-hidden="true">
-        <div class="torso"><div class="arriba"></div></div>
-        <div class="piernas"><span></span><span></span></div>
-        <div class="pies"><span></span><span></span></div>
+      <div class="escena">
+        <canvas id="visor" hidden aria-label="Outfit en 3D. Arrastra para girarlo."></canvas>
+        <div class="figura" aria-hidden="true">
+          <div class="torso"><div class="arriba"></div></div>
+          <div class="piernas"><span></span><span></span></div>
+          <div class="pies"><span></span><span></span></div>
+        </div>
+        <p id="viendo" class="viendo" hidden><span></span> <button id="volver" class="secundario" type="button">Ver outfit</button></p>
       </div>
       <div class="detalle">
         <dl id="piezas" class="piezas"></dl>
@@ -54,7 +64,9 @@
             <option value="zapatillas">Zapatillas</option>
           </select>
         </label>
+        <label>Forma<select name="forma"></select></label>
         <label>Color<input name="color" type="color" value="#7d7f80"></label>
+        <label>Color de detalles<input name="color2" type="color" value="#f1f1ee"></label>
         <label>Tono
           <select name="tono">
             <option value="claro">Claro</option>
@@ -70,6 +82,7 @@
           </select>
         </label>
         <label class="ancho">Nota<input name="nota" maxlength="40" placeholder="Talla, marca…"></label>
+        <label class="casilla ancho"><input name="usar2" type="checkbox"> Tiene detalles de otro color (suela, franja, paneles)</label>
         <label class="casilla ancho"><input name="llamativa" type="checkbox"> Es llamativa (estampado grande o color fuerte)</label>
         <button class="principal" type="submit">Añadir prenda</button>
       </form>

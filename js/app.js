@@ -1,5 +1,5 @@
 // Interfaz de dressy: pinta el outfit del día y gestiona el armario.
-import { combinaciones, outfitDelDia } from './outfit.js';
+import { combinaciones, FORMAS, outfitDelDia } from './outfit.js';
 
 const TIPOS = { chaqueta: 'Chaquetas', sudadera: 'Sudaderas', camiseta: 'Camisetas', pantalon: 'Pantalones', zapatillas: 'Zapatillas' };
 const NECESITA = {
@@ -27,6 +27,8 @@ let clima = leer('clima', 'templado');
 let vuelta = leer('vuelta', {}); // veces que se ha pulsado "Otro outfit" hoy, por clima
 if (vuelta.dia !== fecha) vuelta = { dia: fecha };
 let actual = null;
+let visor = null; // visor 3D; null si el navegador no tiene WebGL o no carga three.js
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Armario = repo + añadidas (mismo id: gana la local) - quitadas. */
 function prendas() {
@@ -38,7 +40,8 @@ const clave = (o) => o && [o.chaqueta?.id, o.arriba.id, o.pantalon.id, o.zapatil
 
 function pintarOutfit() {
   actual = outfitDelDia(prendas(), clima, fecha, vuelta[clima] ?? 0);
-  $('.figura').hidden = $('#piezas').hidden = $('#otro').hidden = !actual;
+  $('.escena').hidden = $('#piezas').hidden = $('#otro').hidden = !actual;
+  $('#viendo').hidden = true;
   $('#vacio').hidden = !!actual;
   if (!actual) {
     $('#vacio').textContent = `Para este tiempo hace falta ${NECESITA[clima]}. Añádelos en el armario.`;
@@ -47,6 +50,7 @@ function pintarOutfit() {
   const figura = $('.figura').style;
   for (const parte of ['arriba', 'pantalon', 'zapatillas']) figura.setProperty(`--${parte}`, actual[parte].color);
   figura.setProperty('--chaqueta', (actual.chaqueta ?? actual.arriba).color);
+  visor?.outfit(actual);
   const filas = [['Chaqueta', actual.chaqueta], ['Arriba', actual.arriba], ['Pantalón', actual.pantalon], ['Zapatillas', actual.zapatillas]];
   $('#piezas').replaceChildren(...filas.filter(([, p]) => p).map(([etiqueta, p]) =>
     el('div', { className: 'pieza' }, el('dt', { textContent: etiqueta }), el('dd', {}, p.nombre, p.nota ? el('small', { textContent: p.nota }) : null))));
@@ -59,13 +63,23 @@ function pintarArmario() {
     const lista = todas.filter((p) => p.tipo === tipo);
     return el('div', { className: 'grupo' }, el('h3', { textContent: `${titulo} (${lista.length})` }),
       el('ul', {}, ...lista.map((p) => {
+        const nombre = el('span', { className: 'nombre' }, p.nombre, p.nota ? el('small', { textContent: p.nota }) : null);
         const muestra = el('span', { className: 'muestra' });
         muestra.style.setProperty('--c', p.color);
-        return el('li', {}, muestra,
-          el('span', { className: 'nombre' }, p.nombre, p.nota ? el('small', { textContent: p.nota }) : null),
+        const ficha = visor
+          ? el('button', { type: 'button', className: 'ver', title: 'Ver en 3D', onclick: () => verPrenda(p) }, el('img', { className: 'mini', src: visor.miniatura(p), alt: '' }), nombre)
+          : el('span', { className: 'ver' }, muestra, nombre);
+        return el('li', {}, ficha,
           el('button', { type: 'button', className: 'quitar', textContent: 'Quitar', ariaLabel: `Quitar ${p.nombre}`, onclick: () => quitar(p) }));
       })));
   }));
+}
+
+function verPrenda(p) {
+  visor.prenda(p);
+  $('#viendo span').textContent = p.nombre;
+  $('#viendo').hidden = false;
+  $('.escena').scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'center' });
 }
 
 function refrescar() {
@@ -99,19 +113,25 @@ $('#otro').addEventListener('click', () => {
   pintarOutfit();
 });
 
+$('#volver').addEventListener('click', pintarOutfit);
+
 const form = $('#nueva');
-form.tipo.addEventListener('change', () => { $('#campo-abrigo').hidden = form.tipo.value !== 'chaqueta'; });
+const ponerFormas = () => form.forma.replaceChildren(...Object.entries(FORMAS[form.tipo.value]).map(([valor, texto]) => el('option', { value: valor, textContent: texto })));
+ponerFormas();
+form.tipo.addEventListener('change', () => { $('#campo-abrigo').hidden = form.tipo.value !== 'chaqueta'; ponerFormas(); });
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const nombre = form.nombre.value.trim();
   if (!nombre) return;
-  const p = { id: `${slug(nombre)}-${Date.now().toString(36)}`, nombre, tipo: form.tipo.value, color: form.color.value, tono: form.tono.value };
+  const p = { id: `${slug(nombre)}-${Date.now().toString(36)}`, nombre, tipo: form.tipo.value, forma: form.forma.value, color: form.color.value, tono: form.tono.value };
+  if (form.usar2.checked) p.color2 = form.color2.value;
   if (p.tipo === 'chaqueta') p.abrigo = Number(form.abrigo.value);
   if (form.llamativa.checked) p.llamativa = true;
   if (form.nota.value.trim()) p.nota = form.nota.value.trim();
   extra.push(p);
   escribir('extra', extra);
   form.reset();
+  ponerFormas();
   $('#campo-abrigo').hidden = true;
   $('#aviso').textContent = `${nombre} añadida al armario.`;
   refrescar();
@@ -133,3 +153,12 @@ fetch('prendas.json')
   .then((datos) => { base = datos; })
   .catch(() => { $('#aviso').textContent = 'No se pudo cargar prendas.json: solo se ven las prendas añadidas desde este navegador.'; })
   .finally(refrescar);
+
+import('./visor3d.js')
+  .then(({ crearVisor }) => {
+    visor = crearVisor($('#visor'));
+    $('#visor').hidden = false;
+    $('.figura').hidden = true;
+    refrescar();
+  })
+  .catch(() => { /* sin WebGL o sin conexión al CDN: se queda la figura 2D */ });

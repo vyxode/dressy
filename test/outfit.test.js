@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CAPAS, combinaciones, outfitDelDia } from '../js/outfit.js';
+import { CAPAS, FORMAS, combinaciones, outfitDelDia } from '../js/outfit.js';
 
 const prendas = JSON.parse(readFileSync(new URL('../prendas.json', import.meta.url)));
-const TIPOS = ['chaqueta', 'sudadera', 'camiseta', 'pantalon', 'zapatillas'];
+const TIPOS = Object.keys(FORMAS);
 
 test('prendas.json es válido', () => {
   assert.equal(new Set(prendas.map((p) => p.id)).size, prendas.length, 'ids repetidos');
@@ -13,6 +13,8 @@ test('prendas.json es válido', () => {
     assert.match(p.color, /^#[0-9a-f]{6}$/i, `${p.id}: color`);
     assert.ok(['claro', 'medio', 'oscuro'].includes(p.tono), `${p.id}: tono`);
     if (p.tipo === 'chaqueta') assert.ok([1, 2, 3].includes(p.abrigo), `${p.id}: abrigo`);
+    if (p.forma) assert.ok(p.forma in FORMAS[p.tipo], `${p.id}: forma`);
+    if (p.color2) assert.match(p.color2, /^#[0-9a-f]{6}$/i, `${p.id}: color2`);
   }
 });
 
