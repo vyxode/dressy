@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CAPAS, FORMAS, combinaciones, outfitDelDia } from '../js/outfit.js';
+import { CAPAS, FORMAS, combinaciones, outfitDelDia, puntuar } from '../js/outfit.js';
 
 const prendas = JSON.parse(readFileSync(new URL('../prendas.json', import.meta.url)));
 const TIPOS = Object.keys(FORMAS);
@@ -27,9 +27,27 @@ test('cada clima respeta sus capas y reglas', () => {
       if (clima === 'frio') assert.ok(o.chaqueta.abrigo >= 2 && o.arriba.tipo === 'sudadera');
       if (clima === 'templado') assert.ok(o.arriba.tipo === 'sudadera' ? !o.chaqueta : o.chaqueta.abrigo <= 2);
       assert.ok([o.chaqueta, o.arriba, o.pantalon, o.zapatillas].filter((p) => p?.llamativa).length <= 1);
-      assert.ok(!(o.zapatillas.tono === 'claro' && o.pantalon.tono === 'oscuro'));
-      assert.ok(!(o.zapatillas.tono === 'oscuro' && o.pantalon.tono === 'claro'));
+      assert.equal(typeof o.puntos, 'number');
     }
+  }
+});
+
+test('la puntuación premia lo que combina y castiga lo apagado', () => {
+  const id = (x) => prendas.find((p) => p.id === x);
+  const blanca = { arriba: id('camiseta-blanca'), pantalon: id('jeans-super-baggy-negro'), zapatillas: id('air-force-azul') };
+  // camiseta blanca + vaquero negro + Air Force blancas (antes prohibido): sale y suma por el sándwich de tonos
+  assert.ok(combinaciones(prendas, 'calor').some((o) => o.arriba === blanca.arriba && o.pantalon === blanca.pantalon && o.zapatillas === blanca.zapatillas));
+  assert.ok(puntuar(blanca).motivos.includes('Las zapatillas repiten el tono de arriba'));
+  // la vaquera con el vaquero del mismo azul puntúa menos que con el gris
+  const vaquera = { chaqueta: id('chaqueta-denim-bomber'), arriba: id('camiseta-blanca'), zapatillas: id('air-force-azul') };
+  assert.ok(puntuar({ ...vaquera, pantalon: id('jeans-baggy-azul-oscuro') }).puntos < puntuar({ ...vaquera, pantalon: id('jeans-super-baggy-gris') }).puntos);
+});
+
+test('el outfit del día sale del mejor tercio', () => {
+  for (const clima of Object.keys(CAPAS)) {
+    const puntos = combinaciones(prendas, clima).map((o) => o.puntos).sort((a, b) => b - a);
+    const corte = puntos[Math.max(2, Math.ceil(puntos.length / 3)) - 1];
+    for (const v of [0, 1, 2, 3]) assert.ok(outfitDelDia(prendas, clima, '2026-12-09', v).puntos >= corte, clima);
   }
 });
 
